@@ -13,6 +13,8 @@
   "scripts": {
     "clean": "git clean -xdf node_modules .turbo dist coverage",
     "test": "bun --bun vitest run",
+    "test:affected": "bun --bun vitest run --since-last-run",
+    "test:failed": "bun --bun vitest run --last-failed --passWithNoTests",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

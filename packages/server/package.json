@@ -11,6 +11,8 @@
     "dev": "bun run with-env portless run --name sourdough-server bun --watch src/index.ts",
     "start": "bun run with-env bun src/index.ts",
     "test": "bun --bun vitest run",
+    "test:affected": "bun --bun vitest run --since-last-run",
+    "test:failed": "bun --bun vitest run --last-failed --passWithNoTests",
     "typecheck": "tsc --noEmit",
     "with-env": "cross-env-shell dotenvx run -f ../../.env.$VERCEL_ENV --",
     "cli": "bun src/bin.ts"

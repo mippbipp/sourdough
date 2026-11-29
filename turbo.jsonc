@@ -17,6 +17,16 @@
     "test": {
       "dependsOn": ["^build"],
     },
+    // Vitest tracks which tests to run in its own cache, so a Turbo cache
+    // hit would replay a stale selection.
+    "test:affected": {
+      "dependsOn": ["^build"],
+      "cache": false,
+    },
+    "test:failed": {
+      "dependsOn": ["^build"],
+      "cache": false,
+    },
     // oxlint/oxfmt run from the repo root, so they are Root Tasks.
     // `bun run ox` and `bun run ox:fix` are the only entry points.
     // `lint` and `format` are independent checks, so they stay

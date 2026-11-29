@@ -1,3 +1,4 @@
+import { recommended } from "@effect/tsgo/oxlint-presets";
 import nkzw from "@nkzw/oxlint-config/with-sorting";
 import { defineConfig } from "oxlint";
 
@@ -17,7 +18,7 @@ export default defineConfig({
   env: {
     builtin: true,
   },
-  extends: [nkzw],
+  extends: [recommended, nkzw],
   globals: {},
   ignorePatterns: [
     "*.gen.ts",
@@ -252,7 +253,6 @@ export default defineConfig({
     "react",
     "node",
     "import",
-    "effecttsgo",
   ],
   rules: {
     // Maintainers rule aimed at published API stability; these packages are private.

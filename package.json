@@ -40,6 +40,8 @@
     "dev": "bun run with-env turbo run dev",
     "build": "turbo run build",
     "test": "turbo run test",
+    "test:affected": "turbo run test:affected",
+    "test:failed": "turbo run test:failed",
     "ox": "turbo run lint format typecheck",
     "ox:fix": "turbo run typecheck format:fix",
     "with-env": "cross-env-shell dotenvx run -f .env.$VERCEL_ENV --",

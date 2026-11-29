@@ -7,6 +7,12 @@ says `npm`, `npx`, `pnpm` or `yarn`, use `bun` or `bunx` instead.
 
 Lint, format and typecheck with `bun run ox`; fix with `bun run ox:fix`.
 
+## Testing
+
+- After a change, run `bun run test:affected` to run only the tests the
+  change affects. Use `bun run test:failed` to rerun the last failures.
+- Before you finish, run `bun run test` once for the whole suite.
+
 ## Using Convex
 
 Before editing `packages/backend/convex/`, read
