@@ -11,7 +11,6 @@ pub enum LayeredError<D: std::error::Error + 'static> {
     #[error(transparent)]
     Domain(D),
 
-    // thiserror natively supports anyhow::Error in transparent variants!
     #[error(transparent)]
     System(anyhow::Error),
 }
@@ -26,5 +25,4 @@ impl<D: std::error::Error + 'static> LayeredError<D> {
     }
 }
 
-// Re-export the macro
 pub use macros::DomainError;

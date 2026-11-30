@@ -63,7 +63,6 @@ export const toToolkit = <const Caps extends ReadonlyArray<AnyCapability>>(
   capabilities: Caps
 ): ToolkitProjection<Caps> => {
   const made: unknown = Toolkit.make(...Arr.map(capabilities, toolFor));
-  // SAFETY: `Toolkit.make` is variadic over a tuple of tools; `map` over the runtime array cannot carry that tuple type, so `ToolsOf<Caps>` restores it here.
   const toolkit = made as Toolkit.Toolkit<ToolsOf<Caps>>;
 
   const layer = toolkit.toLayer(
@@ -72,14 +71,19 @@ export const toToolkit = <const Caps extends ReadonlyArray<AnyCapability>>(
 
       const handlers: Record<
         string,
-        (parameters: unknown) => Effect.Effect<unknown, unknown>
+        (
+          parameters: unknown
+        ) => Effect.Effect<unknown, FailureOf<Caps[number]>["Type"]>
       > = {};
 
       for (const capability of capabilities) {
-        // SAFETY: `AnyCapability` erased this handler's requirements to `unknown`; they are a subset of `RequirementsOf<Caps[number]>`, which `context` carries.
         const run = capability.handler as (
           input: unknown
-        ) => Effect.Effect<unknown, unknown, RequirementsOf<Caps[number]>>;
+        ) => Effect.Effect<
+          unknown,
+          FailureOf<Caps[number]>["Type"],
+          RequirementsOf<Caps[number]>
+        >;
 
         const decodeInput = Schema.decodeUnknownEffect(
           capability.contract.input
@@ -87,18 +91,15 @@ export const toToolkit = <const Caps extends ReadonlyArray<AnyCapability>>(
 
         handlers[capability.contract.name] = hasNoInputFields(capability)
           ? (parameters) =>
-              // oxlint-disable-next-line effecttsgo/any-unknown-in-error-context -- projection boundary: the record erases each capability's failure type, which ToolsOf<Caps> restores for callers.
               decodeInput(parameters).pipe(
                 Effect.orDie,
                 Effect.flatMap(run),
                 Effect.provideContext(context)
               )
           : (parameters) =>
-              // oxlint-disable-next-line effecttsgo/any-unknown-in-error-context -- projection boundary: the record erases each capability's failure type, which ToolsOf<Caps> restores for callers.
               run(parameters).pipe(Effect.provideContext(context));
       }
 
-      // SAFETY: the record is keyed by the capabilities' names, which is exactly `HandlersFrom<ToolsOf<Caps>>`.
       // oxlint-disable-next-line quality/no-chained-type-assertions -- projection boundary: the record keyed by capability names is HandlersFrom<ToolsOf<Caps>>.
       return handlers as unknown as Toolkit.HandlersFrom<ToolsOf<Caps>>;
     })

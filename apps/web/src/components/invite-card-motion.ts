@@ -5,8 +5,6 @@ export interface InviteCardMotion {
   label: { blur: number; transition: Transition; y: number };
 }
 
-// Shipped values. The /lab route seeds its DialKit panel from this object,
-// so copied DialKit values land here.
 export const inviteCardMotion = {
   entrance: {
     scale: 0.95,

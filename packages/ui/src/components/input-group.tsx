@@ -57,9 +57,12 @@ function InputGroupAddon({
       data-align={align}
       data-slot="input-group-addon"
       onClick={(e) => {
-        // Safety: mouse events only target elements, never text nodes.
-        if ((e.target as Element).closest("button")) {
-          return;
+        const path = e.nativeEvent.composedPath();
+
+        for (const button of e.currentTarget.querySelectorAll("button")) {
+          if (path.includes(button)) {
+            return;
+          }
         }
 
         focusInputInGroup(e.currentTarget);

@@ -3,16 +3,16 @@ import { existsSync } from "node:fs";
 
 import { config as dotenvxConfig } from "@dotenvx/dotenvx";
 
-// dotenvx file that owns the key list for each Vercel environment. Values
-// are decrypted in-process via dotenvx, so run directly, e.g.
-// `bun run deploy` / `bun run deploy:prod` (no `with-env` needed).
 const ENV_FILES = {
   development: [".env.development"],
   preview: [".env.development"],
   production: [".env.production"],
 } satisfies Record<string, Array<string>>;
 
-const VALID_ENVIRONMENTS = new Set(Object.keys(ENV_FILES));
+type Environment = keyof typeof ENV_FILES;
+
+const isEnvironment = (value: string | undefined): value is Environment =>
+  value !== undefined && Object.hasOwn(ENV_FILES, value);
 
 const VERCEL_COMMAND = ["bunx", "vercel"] as const;
 
@@ -35,18 +35,12 @@ const scriptArgs = separatorIndex === -1 ? args : args.slice(0, separatorIndex);
 const forwardedArgs =
   separatorIndex === -1 ? [] : args.slice(separatorIndex + 1);
 
-// SAFETY: scriptArgs[0] passed membership in VALID_ENVIRONMENTS, which is derived from ENV_FILES keys; the "preview" fallback is a key.
-const environment = (
-  VALID_ENVIRONMENTS.has(scriptArgs[0] ?? "") ? scriptArgs[0] : "preview"
-) as keyof typeof ENV_FILES;
+const [firstArg] = scriptArgs;
 
-const remainingArgs = scriptArgs.slice(
-  VALID_ENVIRONMENTS.has(scriptArgs[0] ?? "") ? 1 : 0
-);
+const environment: Environment = isEnvironment(firstArg) ? firstArg : "preview";
 
-// Split remaining args into env-file paths and passthrough Vercel CLI flags.
-// A bare token counts as a file only when it exists on disk, so flags and their
-// values (e.g. `--scope my-team`) forward correctly regardless of argument order.
+const remainingArgs = scriptArgs.slice(isEnvironment(firstArg) ? 1 : 0);
+
 const files: Array<string> = [];
 
 const passthroughArgs: Array<string> = [];
@@ -78,8 +72,6 @@ for (const file of envFiles) {
   }
 }
 
-// Decrypt in-process so callers don't need the `with-env` wrapper.
-// override:false (default) keeps already-exported vars winning over files.
 const existingFiles = envFiles.filter((file) => existsSync(file));
 
 const loaded =
@@ -89,8 +81,6 @@ const loaded =
 
 const parsed = loaded?.parsed ?? {};
 
-// dotenvx-encrypted files keep key names in plaintext; values come from the
-// decrypted result (also mirrored onto process.env by config()).
 const names = Object.keys(parsed).filter(
   (key) => !SKIP_KEYS.has(key) && !isDotenvxPublicKey(key)
 );

@@ -40,6 +40,10 @@ ui-sdk provides the behavior and shadcn provides the design:
 Use `agent-browser` for browser automation. Before the first use, run
 `agent-browser skills get core` and follow it.
 
+Prove a change a user can see in `apps/web` with the `verify-web` skill. It
+launches the stack against a local Convex backend and drives it with
+`agent-browser`.
+
 When frontend skills disagree, the one higher in this list wins:
 
 1. `ui-sdk` and `shadcn` decide how components behave and look (see above).
@@ -48,9 +52,8 @@ When frontend skills disagree, the one higher in this list wins:
 3. `react-doctor` checks the code. Run `bunx react-doctor --verbose --scope changed`
    after React changes and `bunx react-doctor design --verbose` before a PR. The
    pre-commit hook blocks on react-doctor warnings.
-4. `agent-browser skills get modern-web-guidance` verifies motion, overlays,
-   images and theming in a real browser. Where ui-sdk ships the component, keep
-   ui-sdk's implementation and take only the guide's browser checks.
+4. `clean-copy` decides whether a user-facing string should exist, before any
+   rewording.
 5. `design-taste-frontend` is for public landing and marketing pages only, run
    with `--keep palette,type`. App screens built from `packages/ui` keep the
    base-lyra theme.
@@ -83,4 +86,4 @@ Default five-label vocabulary, each label string equal to its role name. See `do
 
 ### Domain docs
 
-Single-context: root `CONTEXT.md` + `docs/adr/`. See `docs/agents/domain.md`.
+Single-context: root `GLOSSARY.md` + `docs/adr/`. See `docs/agents/domain.md`.

@@ -25,7 +25,6 @@ export function MotionLab() {
   const [entranceRun, setEntranceRun] = useState(0);
   const { entrance, label } = inviteCardMotion;
 
-  // Defaults come from inviteCardMotion. Apply copied values there, not here.
   const dial = useDialKitController(
     "Invite card",
     {
@@ -69,28 +68,7 @@ export function MotionLab() {
 
   return (
     <main className="container mx-auto grid max-w-3xl gap-8 px-4 py-10">
-      <section className="grid gap-2">
-        <h1 className="text-lg font-medium">Motion lab</h1>
-        <p className="text-sm text-muted-foreground">
-          Dev only. Production builds return 404 here and leave DialKit out.
-        </p>
-        <ol className="list-decimal space-y-1 pl-5 text-sm text-muted-foreground">
-          <li>
-            Click Copy link to play the label swap. Use Replay entrance in the
-            panel to remount the card.
-          </li>
-          <li>Drag the sliders and the curve until it looks right.</li>
-          <li>
-            Save a new version from the Versions menu for each candidate, then
-            switch between them to compare.
-          </li>
-          <li>Press Copy in the panel and paste the result to your agent.</li>
-          <li>
-            Once the values are in invite-card-motion.ts, press Reset to code
-            values to confirm the panel matches the code.
-          </li>
-        </ol>
-      </section>
+      <MotionLabIntro />
 
       <div className="mx-auto w-full max-w-sm">
         <InviteCard
@@ -115,5 +93,32 @@ export function MotionLab() {
       <link href={dialkitCss} precedence="default" rel="stylesheet" />
       <DialRoot theme="dark" />
     </main>
+  );
+}
+
+function MotionLabIntro() {
+  return (
+    <section className="grid gap-2">
+      <h1 className="text-lg font-medium">Motion lab</h1>
+      <p className="text-sm text-muted-foreground">
+        Dev only. Production builds return 404 here and leave DialKit out.
+      </p>
+      <ol className="list-decimal space-y-1 pl-5 text-sm text-muted-foreground">
+        <li>
+          Click Copy link to play the label swap. Use Replay entrance in the
+          panel to remount the card.
+        </li>
+        <li>Drag the sliders and the curve until it looks right.</li>
+        <li>
+          Save a new version from the Versions menu for each candidate, then
+          switch between them to compare.
+        </li>
+        <li>Press Copy in the panel and paste the result to your agent.</li>
+        <li>
+          Once the values are in invite-card-motion.ts, press Reset to code
+          values to confirm the panel matches the code.
+        </li>
+      </ol>
+    </section>
   );
 }

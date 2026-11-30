@@ -3,7 +3,6 @@
   "compilerOptions": {
     "noEmit": true
   },
-  // Root-owned files only
   "include": ["*.config.ts", "tools/scripts/**/*.ts"],
   "exclude": ["node_modules"]
 }

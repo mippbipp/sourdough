@@ -10,14 +10,7 @@ import {
 } from "effect";
 import { Argument, Command, Flag } from "effect/cli";
 
-import type {
-  AnyCapability,
-  FailureOf,
-  InputOf,
-  OutputOf,
-  PlainSchema,
-  RequirementsOf,
-} from "./contract.ts";
+import type { AnyContract, Capability, PlainSchema } from "./contract.ts";
 
 export interface ToCommandOptions<Output> {
   readonly name?: string | undefined;
@@ -98,8 +91,7 @@ const describe = (field: PlainSchema): FieldSpec => {
   return { description, kind: primitiveKind(ast), literals: [], optional };
 };
 
-// SAFETY: the flag or argument string is decoded by the field's own schema. `withSchema` types its codec with the CLI environment as decoding services; a PlainSchema needs none, which `never` satisfies.
-const jsonCodec = (field: PlainSchema) => Schema.fromJsonString(field) as never;
+const jsonCodec = (field: PlainSchema) => Schema.fromJsonString(field);
 
 const flagFor = (name: string, field: PlainSchema): Flag.Flag<unknown> => {
   const spec = describe(field);
@@ -165,11 +157,11 @@ const argumentFor = (
  * flags (or positional arguments when listed in `positional`), and the output
  * prints as encoded JSON unless `render` is given.
  */
-export const toCommand = <Cap extends AnyCapability>(
-  capability: Cap,
-  options?: ToCommandOptions<OutputOf<Cap>["Type"]>
+export const toCommand = <ContractType extends AnyContract, Requirements>(
+  capability: Capability<ContractType, Requirements>,
+  options?: ToCommandOptions<ContractType["output"]["Type"]>
 ) => {
-  const { contract } = capability;
+  const { contract, handler } = capability;
   const positional = new Set(options?.positional);
   const render = options?.render;
 
@@ -203,15 +195,6 @@ export const toCommand = <Cap extends AnyCapability>(
     Schema.fromJsonString(contract.output, { space: 2 })
   );
 
-  // SAFETY: `Cap extends AnyCapability` widens the handler's channels to `unknown`; the extractors recover the concrete ones from `Cap`.
-  const run = capability.handler as (
-    input: InputOf<Cap>["Type"]
-  ) => Effect.Effect<
-    OutputOf<Cap>["Type"],
-    FailureOf<Cap>["Type"],
-    RequirementsOf<Cap>
-  >;
-
   return Command.make(
     options?.name ?? contract.name,
     config,
@@ -222,7 +205,7 @@ export const toCommand = <Cap extends AnyCapability>(
         Record.filter(fields, (value) => value !== undefined)
       );
 
-      const output = yield* run(input);
+      const output = yield* handler(input);
 
       const text =
         render !== undefined && json !== true

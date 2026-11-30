@@ -12,7 +12,6 @@ export default defineConfig({
     "*.gen.ts",
     ".context",
     "*.toml",
-    // agent tooling dirs (installed skills/hooks) are not application source
     ".agents/**",
   ],
   jsxSingleQuote: false,

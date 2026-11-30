@@ -24,7 +24,6 @@ export const serverLayer = McpServer.layerHttp({
   Layer.provideMerge(Layer.succeed(References.CurrentLoggers, silentLoggers))
 );
 
-/** Serve `appLayer` in-process and return an initialized MCP client for it. */
 export const makeMcpClient = Effect.fnUntraced(function* <A, E>(
   appLayer: Layer.Layer<A, E, HttpRouter.HttpRouter>
 ) {

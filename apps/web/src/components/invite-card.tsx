@@ -32,7 +32,6 @@ export function InviteCard({
       return () => {};
     }
 
-    // oxlint-disable-next-line effecttsgo/global-timers -- the effect cleanup owns this timer
     const timeout = setTimeout(() => setCopied(false), COPIED_RESET_MS);
 
     return () => clearTimeout(timeout);

@@ -3,7 +3,6 @@ import { Link } from "@tanstack/react-router";
 const links = [
   { label: "Home", to: "/" },
   { label: "Todos", to: "/todos" },
-  // /lab is dev only (see routes/lab.tsx)
   ...(import.meta.env.DEV ? ([{ label: "Lab", to: "/lab" }] as const) : []),
 ] as const;
 

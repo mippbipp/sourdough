@@ -4,8 +4,6 @@ import {
   notFound,
 } from "@tanstack/react-router";
 
-// The lab page loads DialKit. Production builds compile the import away, so
-// DialKit never reaches the deploy output.
 export const Route = createFileRoute("/lab")({
   beforeLoad: () => {
     if (import.meta.env.PROD) {

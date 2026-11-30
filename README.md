@@ -29,7 +29,7 @@ at the repo root. They are safe to commit; private keys stay in `.env.keys`
 (gitignored — share it with collaborators out of band, once).
 
 ```bash
-# point dev at your Convex dev deployment
+# point dev at a Convex dev deployment (defaults to the local backend)
 bunx dotenvx set VITE_CONVEX_URL <dev-url> -f .env.development
 # point prod at your Convex prod deployment
 bunx dotenvx set VITE_CONVEX_URL <prod-url> -f .env.production
@@ -40,21 +40,23 @@ prefix any command with `bun run with-env` to inject decrypted values.
 
 ## Convex setup
 
-This project uses Convex as a backend. You'll need to set up Convex before running the app:
-
-```bash
-bun run --filter @sourdough/backend dev:setup
-```
-
-Follow the prompts to create a new Convex project and connect it to your application.
-
-Then, run the development server:
+The dev stack runs Convex locally, with no account. Start it with:
 
 ```bash
 bun run dev
 ```
 
-This starts the web app and `convex dev` together. The app talks to your Convex dev deployment.
+This starts the web app, the server and `convex dev` together. `convex dev` runs
+a local backend at `http://127.0.0.1:3210`, which `.env.development` points the
+app at, and keeps its data in `packages/backend/.convex/`. On a fresh clone it
+creates that backend on the first run, with no Convex account; set
+`CONVEX_AGENT_MODE=anonymous` if it asks you to log in. The web app is at
+`https://sourdough.localhost:1355`: `.envrc` sets `PORTLESS_PORT=1355`, so the
+portless proxy needs no sudo.
+
+To use a Convex cloud dev deployment instead, run
+`bun run --filter @sourdough/backend dev:setup`, then set `VITE_CONVEX_URL` in
+`.env.development` to that deployment's URL.
 
 ## UI customization
 

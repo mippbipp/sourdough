@@ -10,6 +10,13 @@ import {
 import { useTheme } from "next-themes";
 import { Toaster as Sonner, type ToasterProps } from "sonner";
 
+const toasterStyle: React.CSSProperties & Record<`--${string}`, string> = {
+  "--border-radius": "var(--radius)",
+  "--normal-bg": "var(--popover)",
+  "--normal-border": "var(--border)",
+  "--normal-text": "var(--popover-foreground)",
+};
+
 function Toaster({ ...props }: ToasterProps) {
   const { theme = "system" } = useTheme();
 
@@ -28,15 +35,7 @@ function Toaster({ ...props }: ToasterProps) {
         success: <CircleCheckIcon className="size-4" />,
         warning: <TriangleAlertIcon className="size-4" />,
       }}
-      style={
-        // SAFETY: React passes --* custom properties through to the DOM as valid CSS; CSSProperties just lacks an index signature for them.
-        {
-          "--border-radius": "var(--radius)",
-          "--normal-bg": "var(--popover)",
-          "--normal-border": "var(--border)",
-          "--normal-text": "var(--popover-foreground)",
-        } as React.CSSProperties
-      }
+      style={toasterStyle}
       theme={resolvedTheme}
       toastOptions={{
         classNames: {

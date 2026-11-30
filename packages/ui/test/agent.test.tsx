@@ -74,8 +74,6 @@ describe("agent bridge", () => {
       ])
     );
 
-    // "Water the plants" is part of the menu trigger's label too, so the
-    // checkbox is addressed by its ref.
     const checkbox = components.find(
       (entry) => entry.label === "Water the plants"
     );
@@ -92,14 +90,18 @@ describe("agent bridge", () => {
       ],
     });
 
-    expect({
-      checked: screen
-        .getByRole("checkbox", { name: "Water the plants" })
-        .getAttribute("aria-checked"),
-      error: result.error,
-      task: screen.getByRole<HTMLInputElement>("textbox", { name: "New task" })
-        .value,
-    }).toStrictEqual({ checked: "true", error: undefined, task: "Bake bread" });
+    expect(
+      {
+        checked: screen
+          .getByRole("checkbox", { name: "Water the plants" })
+          .getAttribute("aria-checked"),
+        error: result.error,
+        task: screen.getByRole<HTMLInputElement>("textbox", {
+          name: "New task",
+        }).value,
+      },
+      "the checkbox is toggled by ref because the menu trigger's label also contains Water the plants"
+    ).toStrictEqual({ checked: "true", error: undefined, task: "Bake bread" });
     expect(onAction).toHaveBeenCalledWith("delete", expect.anything());
   });
 });
