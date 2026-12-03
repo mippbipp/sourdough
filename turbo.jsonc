@@ -89,7 +89,7 @@
     "dev": {
       "cache": false,
       "persistent": true,
-      "env": ["VITE_*", "PORTLESS_URL"],
+      "env": ["VITE_*"],
     },
     "clean": {
       "cache": false,
