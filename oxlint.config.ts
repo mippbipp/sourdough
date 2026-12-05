@@ -45,7 +45,7 @@ export default defineConfig({
   },
   overrides: [
     {
-      files: ["*.config.ts", "**/env/*.ts", "tools/scripts/**/*.ts"],
+      files: ["*.config.ts", "packages/env/src/*.ts", "tools/scripts/**/*.ts"],
       rules: {
         "node/no-process-env": "off",
       },

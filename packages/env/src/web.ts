@@ -16,3 +16,13 @@ export function createWebEnv(runtimeEnv: Record<string, string | undefined>) {
     runtimeEnv,
   });
 }
+
+export function createWebServerEnv() {
+  return createEnv({
+    emptyStringAsUndefined: true,
+    runtimeEnv: process.env,
+    server: {
+      SERVER_URL: z.url().optional(),
+    },
+  });
+}

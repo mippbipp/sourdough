@@ -7,12 +7,14 @@
     "serve": "vite preview",
     "typecheck": "tsc --noEmit",
     "dev": "bun run with-env portless run --name sourdough vite dev",
+    "dev:tailscale": "cross-env PORTLESS_TAILSCALE=1 bun run dev",
     "clean": "git clean -xdf node_modules .turbo dist .output .vercel/output .tanstack coverage",
     "with-env": "cross-env-shell dotenvx run -f ../../.env.$VERCEL_ENV --"
   },
   "dependencies": {
     "@convex-dev/react-query": "^0.1.0",
     "@sourdough/backend": "workspace:*",
+    "@sourdough/contracts": "workspace:*",
     "@sourdough/env": "workspace:*",
     "@sourdough/ui": "workspace:*",
     "@tailwindcss/vite": "^4.3.5",
@@ -22,6 +24,7 @@
     "@tanstack/react-start": "^1.169.5",
     "@vercel/config": "^0.14.1",
     "convex": "catalog:",
+    "effect": "catalog:effect",
     "lucide-react": "catalog:",
     "motion": "14.12.0",
     "next-themes": "catalog:",
@@ -44,6 +47,7 @@
     "jsdom": "^31.0.0",
     "oxc-transform-react": "0.158.0",
     "typescript": "catalog:",
+    "unplugin-portless": "^1.1.0",
     "vite": "^8.3.8",
     "web-vitals": "^6.2.3"
   }

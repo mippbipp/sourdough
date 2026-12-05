@@ -38,6 +38,7 @@
     "clean": "bun run clean:ws && git clean -xdf node_modules .turbo target",
     "clean:ws": "turbo run clean --filter='!//'",
     "dev": "bun run with-env turbo run dev",
+    "dev:tailscale": "cross-env PORTLESS_TAILSCALE=1 bun run dev",
     "build": "turbo run build",
     "test": "turbo run test",
     "test:affected": "turbo run test:affected",
