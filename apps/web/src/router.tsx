@@ -9,8 +9,15 @@ import { routeTree } from "./routeTree.gen";
 
 const env = createWebEnv(import.meta.env);
 
+function browserConvexUrl(convexUrl: string) {
+  if (import.meta.env.DEV && globalThis.window !== undefined) {
+    return globalThis.location.origin;
+  }
+  return convexUrl;
+}
+
 export function getRouter() {
-  const convexUrl = env.VITE_CONVEX_URL;
+  const convexUrl = browserConvexUrl(env.VITE_CONVEX_URL);
 
   if (convexUrl === "") {
     throw new Error("VITE_CONVEX_URL is not set");
